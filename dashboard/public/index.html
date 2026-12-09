@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Painel do bot</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header><div><p class="eyebrow">WHATSAPP AUTOMATION</p><h1>Painel do bot</h1></div><button id="logout" hidden>Sair</button></header>
+    <section id="login" class="card">
+      <h2>Acesso administrativo</h2>
+      <form id="login-form"><label>Usuário<input name="username" autocomplete="username" required></label><label>Senha<input name="password" type="password" autocomplete="current-password" required></label><button>Entrar</button></form>
+      <p id="error" role="alert"></p>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="grid">
+        <article class="card"><span>Conexão</span><strong id="connection">—</strong></article>
+        <article class="card"><span>Usuários</span><strong id="users">—</strong></article>
+        <article class="card"><span>Grupos</span><strong id="groups">—</strong></article>
+        <article class="card"><span>Comandos hoje</span><strong id="commands">—</strong></article>
+      </div>
+      <div class="card qr-card"><div><h2>Conectar WhatsApp</h2><p>Escaneie o QR com o WhatsApp vinculado.</p><button id="show-qr">Atualizar QR/código</button><strong id="pairing-code"></strong></div><img id="qr" alt="QR para conectar" hidden></div>
+      <div class="card"><h2>Grupos</h2><div class="table-wrap"><table><thead><tr><th>Nome</th><th>ID</th><th>Antilink</th><th>Antispam</th></tr></thead><tbody id="group-list"></tbody></table></div></div>
+      <div class="card"><h2>Uso recente de comandos</h2><div class="table-wrap"><table><thead><tr><th>Comando</th><th>Usuário</th><th>Horário</th></tr></thead><tbody id="usage-list"></tbody></table></div><button id="backup">Criar backup</button><span id="backup-result"></span></div>
+    </section>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

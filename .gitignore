@@ -1,0 +1,12 @@
+node_modules/
+.env
+auth/
+data/*.sqlite*
+src/database/backups/*
+!src/database/backups/.gitkeep
+temp/*
+!temp/.gitkeep
+logs/*
+!logs/.gitkeep
+*.pid
+npm-debug.log*
