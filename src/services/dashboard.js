@@ -25,7 +25,7 @@ export function startDashboard(bot) {
   validateEnvironment();
   const app = express();
   app.disable('x-powered-by');
-  app.use(helmet({ contentSecurityPolicy: { directives: { defaultSrc: ["'self'"], styleSrc: ["'self'", "'unsafe-inline'"] } } }));
+  app.use(helmet({ contentSecurityPolicy: { directives: { defaultSrc: ["'self'"], styleSrc: ["'self'"] } } }));
   app.use(express.json({ limit: '32kb' }));
   app.use(rateLimit({ windowMs: 60_000, limit: 120, standardHeaders: true, legacyHeaders: false }));
   const secure = process.env.DASHBOARD_SECURE_COOKIE === 'true';

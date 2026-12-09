@@ -19,7 +19,7 @@ cd bot-whatsapp
 
 O instalador valida Node.js e FFmpeg, instala dependências, cria diretórios, gera `.env` com senha e segredo aleatórios se ainda não existir e executa as migrações. Ele não sobrescreve `.env`, banco nem sessão existentes. Em Ubuntu/Debian, instale os pré-requisitos com `sudo apt install ffmpeg python3 make g++`.
 
-Edite `.env`: defina `OWNER_JIDS` com JIDs autorizados separados por vírgula; o número usado em `BOT_PHONE` é somente dígitos e habilita o pareamento. A senha aleatória inicial do painel é exibida durante a instalação; para consultá-la localmente: `grep '^DASHBOARD_PASSWORD=' .env`. Não compartilhe esse arquivo.
+Edite `.env`: defina `OWNER_JIDS` com JIDs autorizados separados por vírgula; o número usado em `BOT_PHONE` é somente dígitos e habilita o pareamento. O instalador gera uma senha aleatória para o painel; consulte-a localmente com `grep '^DASHBOARD_PASSWORD=' .env`. Não compartilhe esse arquivo.
 
 Inicie com `npm start`; desenvolvimento com `npm run dev`. Na primeira conexão, escaneie o QR exibido no terminal usando WhatsApp → Dispositivos conectados → Conectar dispositivo. Alternativamente, informe `BOT_PHONE` e consulte o código de pareamento no painel autenticado. Credenciais ficam em `auth/`, não são registradas nos logs e não devem ser publicadas ou copiadas para backups externos sem criptografia.
 
@@ -31,13 +31,14 @@ O painel apresenta estado, QR/código, estatísticas, grupos, uso recente e back
 
 ## Comandos implementados
 
-- Geral: `.menu`, `.help`, `.ping`, `.info`, `.perfil`, `.rank`, `.level`.
+- Geral: `.menu`, `.help`, `.ping`, `.info`, `.status`, `.owner`, `.perfil`, `.rank`, `.level`, `.afk`, `.report`, `.feedback`.
 - Utilidades: `.calc`, `.hora`, `.clima` (chave OpenWeather), `.qr`, `.lembrete`, `.moeda` (taxas Frankfurter), `.traduzir` (LibreTranslate configurado).
 - Jogos: `.adivinha`, `.numero`, `.caraoucoroa`, `.moeda`, `.ranking`.
 - Figurinhas: `.sticker`/`.s` converte imagem estática enviada ou citada em WebP. Vídeo, GIF, `.toimg`, pacotes, marca d'água e remoção de fundo ainda não estão implementados.
 - Música: `.spotify`/`.music`/`.play` pesquisa no Spotify e retorna links oficiais. Não baixa nem reproduz faixas.
 - IA: `.ia`/`.ask` usa endpoint compatível com OpenAI quando configurado, com limites básicos por usuário e conversa.
-- Grupo: `.abrir`, `.fechar`, `.promover`, `.rebaixar`, `.kick`/`.ban`, `.antilink on|off`, `.regras`. Usuário e bot precisam ter as permissões adequadas; ações administrativas são auditadas.
+- Grupo: `.abrir`, `.fechar`, `.promover`, `.rebaixar`, `.kick`, `.ban`, `.unban`, `.add`, `.warn`, `.warnings`, `.unwarn`, `.link`, `.marcar`/`.marcar2`, `.setname`, `.setdesc`, `.setregras`, `.setwelcome`, `.setgoodbye`, `.antilink`, `.antispam`, `.antiflood`, `.bemvindo`, `.regras`. Usuário e bot precisam ter as permissões adequadas; alterações administrativas são auditadas. Boas-vindas/saída e proteção de links, repetição e flood são persistidas por grupo.
+- Proprietário: `.dbstatus`, `.backup`, `.stats`, `.users`, `.groups` (restritos ao `OWNER_JIDS`).
 
 Configure `OPENWEATHER_API_KEY` para clima, `SPOTIFY_CLIENT_ID`/`SPOTIFY_CLIENT_SECRET` para pesquisa musical, `OPENAI_API_KEY` (e opcionalmente endpoint/modelo) para IA e `LIBRETRANSLATE_URL` para tradução. A pesquisa Spotify exige credenciais do Spotify Developer Dashboard. Sem chave, o comando informa indisponibilidade sem inventar dados.
 
@@ -59,4 +60,4 @@ No VPS, use um supervisor (systemd/pm2) com reinício controlado e permissões d
 
 ## Escopo e segurança
 
-Esta versão não reivindica implementar toda a lista solicitada. Ainda faltam: áudio/vídeo/GIF e ferramentas avançadas de stickers; catálogo completo de jogos/RPG/conquistas; resumo, tradução e análise/geração de mídia via IA; CEP, encurtador, pesquisa web e download; vários comandos de grupos/avisos/welcome; gestão de módulos e API keys pelo painel; logs em tempo real. Não há downloads por scraping nem execução de comandos de terminal recebidos. Use a automação conforme termos e limites do WhatsApp.
+Esta versão não reivindica implementar toda a lista solicitada. Ainda faltam: áudio/vídeo/GIF e ferramentas avançadas de stickers; catálogo completo de jogos/RPG/conquistas; resumo, tradução e análise/geração de mídia via IA; CEP, encurtador, pesquisa web e download; vários comandos de grupos/avisos; gestão de módulos e API keys pelo painel; logs em tempo real e rotação automática de arquivos de log. Não há downloads por scraping nem execução de comandos de terminal recebidos. Use a automação conforme termos e limites do WhatsApp.
